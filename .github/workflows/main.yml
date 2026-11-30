@@ -29,13 +29,14 @@ jobs:
 
       - name: 5. Generate Android project files
         run: npx expo prebuild --platform android --non-interactive
-
+        
       - name: 6. Build the standalone APK
         run: |
+          echo "android.kotlinVersion=1.9.25" >> android/gradle.properties
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease -Pandroid.kotlinVersion=1.9.25
-
+          ./gradlew assembleRelease
+          
       - name: 7. Save APK for download
         uses: actions/upload-artifact@v4
         with:
