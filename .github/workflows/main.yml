@@ -34,7 +34,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleRelease -Pandroid.kotlinVersion=1.9.25
 
       - name: 7. Save APK for download
         uses: actions/upload-artifact@v4
